@@ -87,7 +87,7 @@ function GithubIcon({ size = 16 }: { size?: number }) {
 const FEATURES = [
   {
     icon: <IconSpool />,
-    title: "Filament inventory",
+    title: "Know your rack.",
     body: "Vendors, filaments, and physical spools. Gram-native tracking — grams are the stored truth, percentages are derived. Cost tracking, drying status, multi-color support, archive/restore.",
     accent: {
       src: "/screens/accents/spool-card",
@@ -225,9 +225,16 @@ export default function App() {
           <HeroWordmark className="text-[clamp(2.75rem,9vw,5.5rem)] leading-none tracking-[-0.025em]" />
         </div>
 
-        {/* Tagline is an open question — plain, honest placeholder, not final marketing copy */}
-        <p className="relative z-10 mt-4 max-w-md text-lg leading-relaxed text-rw-text-2">
-          Self-hosted 3D-printing workshop manager.
+        {/* Tagline and the "Know your rack." feature headline both open with "know" —
+            deliberate, but only works with real vertical distance between them. Don't
+            move either one closer to the other. */}
+        <h1 className="relative z-10 mt-6 max-w-lg text-2xl font-semibold tracking-tight text-rw-text sm:text-3xl">
+          Know what you have. Print what works.
+        </h1>
+
+        <p className="relative z-10 mt-4 max-w-lg text-lg leading-relaxed text-rw-text-2">
+          RackWall is a self-hosted 3D-printing workshop manager that keeps your materials,
+          machines, recipes, and project history in view.
         </p>
 
         <div className="relative z-10 mt-8 flex flex-col gap-3 sm:flex-row">
