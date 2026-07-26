@@ -44,12 +44,20 @@ function IconCube() {
     </svg>
   );
 }
+// Ported from apps/web/src/components/icons/PrintersIcon.tsx (the app's
+// on-brand FDM-printer glyph, built in PR #49) -- was a hand-copied duplicate
+// of Lucide's Printer icon, a literal paper office printer, wrong for a
+// 3D-printing app. Same viewBox/path data verbatim; wrapper attrs match this
+// file's own convention (22px, 1.75 stroke) rather than the app's (24px, 1.8).
 function IconPrinter() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="6 9 6 2 18 2 18 9"/>
-      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-      <rect x="6" y="14" width="12" height="8"/>
+      <path d="M4 5H20"/>
+      <path d="M6 5V16.8M18 5V16.8"/>
+      <rect x="9.3" y="3.8" width="5.4" height="3.2" rx="0.7"/>
+      <path d="M12 7V9.4"/>
+      <path d="M6 16.8H18"/>
+      <path d="M4.6 19.6H19.4M6 16.8V19.6M18 16.8V19.6"/>
     </svg>
   );
 }
