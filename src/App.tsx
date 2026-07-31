@@ -226,18 +226,20 @@ export default function App() {
           src="/hero/WebHero2.png"
           alt=""
           aria-hidden="true"
-          className="relative z-10 mx-auto h-auto w-full max-w-[840px]"
+          className="relative z-10 mx-auto h-auto w-full max-w-[720px]"
         />
 
         <div className="relative z-10 mt-6">
-          <HeroWordmark className="text-[clamp(2.75rem,9vw,5.5rem)] leading-none tracking-[-0.025em]" />
+          <HeroWordmark className="text-[clamp(2.5rem,8vw,5rem)] leading-none tracking-[-0.025em]" />
         </div>
 
         {/* Tagline and the "Know your rack." feature headline both open with "know" —
             deliberate, but only works with real vertical distance between them. Don't
             move either one closer to the other. */}
         <h1 className="relative z-10 mt-6 max-w-lg text-2xl font-semibold tracking-tight text-rw-text sm:text-3xl">
-          Know what you have. Print what works.
+          Know what you have.
+          <br />
+          Print what works.
         </h1>
 
         <p className="relative z-10 mt-4 max-w-lg text-lg leading-relaxed text-rw-text-2">
