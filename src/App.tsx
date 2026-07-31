@@ -266,8 +266,96 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── Jump-link nav ─────────────────────────────────────────────────── */}
+      <nav aria-label="Page sections" className="border-b border-rw-border bg-rw-app px-5 py-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          <a href="#features" className="text-rw-text-2 transition-colors hover:text-rw-text">
+            What it does
+          </a>
+          <a href="#screenshots" className="text-rw-text-2 transition-colors hover:text-rw-text">
+            See it in action
+          </a>
+          <a href="#install" className="text-rw-text-2 transition-colors hover:text-rw-text">
+            Run it yourself
+          </a>
+          <a href="#status" className="text-rw-text-2 transition-colors hover:text-rw-text">
+            Honest status
+          </a>
+        </div>
+      </nav>
+
+      {/* ── What it does ──────────────────────────────────────────────────── */}
+      <section id="features" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-20">
+        <h2 className="mb-10 text-center text-2xl font-semibold tracking-tight text-rw-text">
+          What it does
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f) => (
+            <div
+              key={f.title}
+              className="rounded-xl border border-rw-border bg-rw-card p-5 transition-colors hover:bg-rw-card-hover"
+            >
+              <div className="mb-2.5 inline-flex size-10 items-center justify-center rounded-lg bg-rw-accent-soft text-rw-accent">
+                {f.icon}
+              </div>
+              <h3 className="mb-1.5 text-base font-semibold text-rw-text">{f.title}</h3>
+              <p className="text-sm leading-relaxed text-rw-text-muted">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Screenshots ───────────────────────────────────────────────────── */}
+      <section id="screenshots" className="border-t border-rw-border bg-rw-surface px-5 py-20 scroll-mt-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-10 text-center text-2xl font-semibold tracking-tight text-rw-text">
+            See it in action
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SCREENSHOTS.map((s, i) => {
+              const captionId = `screenshot-caption-${s.key}`;
+              return (
+                <figure key={s.key} className="m-0 overflow-hidden rounded-xl border border-rw-border bg-rw-card">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(i)}
+                    aria-labelledby={captionId}
+                    className="group block w-full cursor-pointer"
+                  >
+                    <img
+                      src={`/screens/pages/${s.key}-${SCREENSHOT_WIDTHS[SCREENSHOT_WIDTHS.length - 1]}.webp`}
+                      srcSet={SCREENSHOT_WIDTHS.map((w) => `/screens/pages/${s.key}-${w}.webp ${w}w`).join(", ")}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1023px) 460px, 330px"
+                      width={SCREENSHOT_NATIVE.width}
+                      height={SCREENSHOT_NATIVE.height}
+                      loading="lazy"
+                      decoding="async"
+                      alt={s.alt}
+                      className="block h-auto w-full transition-[filter] duration-150 group-hover:brightness-110 motion-reduce:transition-none"
+                    />
+                  </button>
+                  <figcaption
+                    id={captionId}
+                    className="border-t border-rw-border px-4 py-3 text-sm leading-relaxed text-rw-text-muted"
+                  >
+                    {s.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-center text-sm text-rw-text-muted">
+            Or skip straight to the{" "}
+            <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
+              live demo
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* ── Install — OctoPrint-style, the centerpiece ───────────────────── */}
-      <section id="install" className="border-t border-rw-border bg-rw-surface px-5 py-20">
+      <section id="install" className="border-t border-rw-border bg-rw-surface px-5 py-20 scroll-mt-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="mb-2 text-center text-2xl font-semibold tracking-tight text-rw-text">
             Run it yourself
@@ -344,91 +432,8 @@ docker compose -f infra/docker-compose.yml up --build`}
         </div>
       </section>
 
-      {/* ── What it does ──────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-5xl px-5 py-20">
-        <h2 className="mb-10 text-center text-2xl font-semibold tracking-tight text-rw-text">
-          What it does
-        </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {FEATURES.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-xl border border-rw-border bg-rw-card p-6 transition-colors hover:bg-rw-card-hover"
-            >
-              <div className="mb-3 inline-flex size-10 items-center justify-center rounded-lg bg-rw-accent-soft text-rw-accent">
-                {f.icon}
-              </div>
-              <h3 className="mb-1.5 text-base font-semibold text-rw-text">{f.title}</h3>
-              <p className="text-sm leading-relaxed text-rw-text-muted">{f.body}</p>
-              {f.accent && (
-                <img
-                  src={`${f.accent.src}-${f.accent.widths[0]}.webp`}
-                  srcSet={f.accent.widths.map((w) => `${f.accent!.src}-${w}.webp ${w}w`).join(", ")}
-                  sizes="280px"
-                  width={f.accent.aspect.width}
-                  height={f.accent.aspect.height}
-                  loading="lazy"
-                  decoding="async"
-                  alt={f.accent.alt}
-                  className="mt-4 w-full max-w-[280px] rounded-lg border border-rw-border"
-                />
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Screenshots ───────────────────────────────────────────────────── */}
-      <section className="border-t border-rw-border bg-rw-surface px-5 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-2xl font-semibold tracking-tight text-rw-text">
-            See it in action
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {SCREENSHOTS.map((s, i) => {
-              const captionId = `screenshot-caption-${s.key}`;
-              return (
-                <figure key={s.key} className="m-0 overflow-hidden rounded-xl border border-rw-border bg-rw-card">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(i)}
-                    aria-labelledby={captionId}
-                    className="group block w-full cursor-pointer"
-                  >
-                    <img
-                      src={`/screens/pages/${s.key}-${SCREENSHOT_WIDTHS[SCREENSHOT_WIDTHS.length - 1]}.webp`}
-                      srcSet={SCREENSHOT_WIDTHS.map((w) => `/screens/pages/${s.key}-${w}.webp ${w}w`).join(", ")}
-                      sizes="(max-width: 640px) 100vw, 500px"
-                      width={SCREENSHOT_NATIVE.width}
-                      height={SCREENSHOT_NATIVE.height}
-                      loading="lazy"
-                      decoding="async"
-                      alt={s.alt}
-                      className="block h-auto w-full transition-[filter] duration-150 group-hover:brightness-110 motion-reduce:transition-none"
-                    />
-                  </button>
-                  <figcaption
-                    id={captionId}
-                    className="border-t border-rw-border px-4 py-3 text-sm leading-relaxed text-rw-text-muted"
-                  >
-                    {s.caption}
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-          <p className="mt-6 text-center text-sm text-rw-text-muted">
-            Or skip straight to the{" "}
-            <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
-              live demo
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-
       {/* ── Honest status ─────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-3xl px-5 py-20">
+      <section id="status" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-20">
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-rw-warning-soft bg-rw-warning-soft px-3 py-1 text-xs font-medium text-rw-warning">
             Actively developed · pre-1.0
