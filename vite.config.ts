@@ -4,7 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Links that aren't known yet. While one is empty, /u1/ shows no button for it.
 const VIDEO_URL: string = "";
-const EARLY_ACCESS_URL: string = "";
+const EARLY_ACCESS_URL: string =
+  "https://forum.snapmaker.com/t/rackwall-your-whole-workshop-in-view-now-with-all-four-u1-heads/45321";
 
 // /u1/'s hero picture: the demo's screens, or the photo of the real printer
 // (public/u1/hero-photo-*.webp, made by scripts/optimize-u1-screenshots.mjs).

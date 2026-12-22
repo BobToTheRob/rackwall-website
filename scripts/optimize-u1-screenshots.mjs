@@ -32,7 +32,8 @@ async function write(image, name) {
 
 /** One file per width, never scaled up; without widths, the source's own. */
 async function make(file, name, widths) {
-  const source = () => sharp(input(file));
+  // rotate() applies a photo's orientation; no metadata is written to the output.
+  const source = () => sharp(input(file)).rotate();
   if (!widths) return write(source(), `${name}.webp`);
   for (const width of widths) {
     await write(source().resize({ width, withoutEnlargement: true }), `${name}-${width}.webp`);
@@ -65,6 +66,7 @@ const headline = await sharp({
   .png()
   .toBuffer();
 const picture = await sharp(input(social))
+  .rotate()
   .resize({ width: 1088 })
   .extract({ left: 0, top: 0, width: 1088, height: 438 })
   .toBuffer();
