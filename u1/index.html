@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://rackwall.org/u1/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="RackWall showing the U1's Head 2 short: needs 205 g, has 190 g. Sample data." />
+    <meta property="og:image:alt" content="RackWall's page for a Snapmaker U1 during a print. Sample data." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RackWall for the Snapmaker U1: will all four spools finish this print?" />
@@ -29,94 +29,132 @@
   </head>
   <body>
     <header class="border-b border-rw-border">
-      <div class="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+      <div class="mx-auto w-full max-w-6xl px-5 flex items-center justify-between py-3">
         <a href="/"><img src="../src/assets/rackwall-logo-horizontal-dark.svg" alt="RackWall home" class="h-8 w-auto" /></a>
         <a href="https://demo.rackwall.org" class="rounded-md px-3 py-1.5 text-sm text-rw-text-2 hover:text-rw-text">Try the demo</a>
       </div>
     </header>
 
-    <main class="mx-auto max-w-3xl px-5 pb-20 pt-12">
-      <div class="text-center">
-        <h1 class="text-3xl font-semibold tracking-tight text-rw-text sm:text-4xl">Will all four spools finish this print?</h1>
-        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-rw-text-2">RackWall tracks filament for each of the Snapmaker U1's four heads: what's loaded, whether it will last the job, and what each head used. It runs on your own network, on stock firmware, with nothing installed on the printer.</p>
-        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="https://demo.rackwall.org" class="inline-flex items-center justify-center rounded-lg bg-rw-accent px-6 py-3 text-sm font-semibold text-rw-on-accent hover:opacity-90">Try the demo</a>
-          <!--VIDEO_BUTTON-->
-          <!--EARLY_ACCESS_TOP-->
+    <main>
+      <div class="relative isolate overflow-hidden">
+        <div class="mx-auto w-full max-w-6xl px-5 grid items-center gap-10 py-12 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:py-20">
+          <div class="text-center min-[900px]:text-left">
+            <h1 class="text-4xl font-semibold leading-tight tracking-tight text-rw-text min-[1100px]:text-5xl">Will all four spools finish this print?</h1>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-rw-text-2">RackWall tracks filament for each of the Snapmaker U1's four heads: what's loaded, whether it will last the job, and what each head used. It runs on your own network, on stock firmware, with nothing installed on the printer.</p>
+            <div class="mt-8 flex flex-col flex-wrap justify-center gap-3 sm:flex-row min-[900px]:justify-start">
+              <a href="https://demo.rackwall.org" class="inline-flex items-center justify-center rounded-lg bg-rw-accent px-6 py-3 text-sm font-semibold text-rw-on-accent hover:opacity-90">Try the demo</a>
+              <!--VIDEO_BUTTON-->
+              <!--EARLY_ACCESS_TOP-->
+            </div>
+          </div>
+
+          <div class="relative min-w-0">
+            <div aria-hidden="true" class="absolute -inset-12 -z-10" style="background: radial-gradient(closest-side, color-mix(in srgb, var(--rw-accent) 45%, transparent), transparent)"></div>
+            <!--HERO_SCREENS-->
+            <figure class="m-0">
+              <div class="relative pb-10 pr-3">
+                <div class="overflow-hidden rounded-xl border border-rw-border-strong bg-rw-surface-elevated shadow-2xl">
+                  <div aria-hidden="true" class="flex items-center gap-1.5 border-b border-rw-border px-3 py-2"><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="ml-3 h-4 flex-1 rounded bg-rw-app"></span></div>
+                  <img src="/u1/hero-screen-1440.webp" srcset="/u1/hero-screen-720.webp 720w, /u1/hero-screen-1440.webp 1440w" sizes="(min-width: 900px) 55vw, 100vw" width="1440" height="995" fetchpriority="high" decoding="async" alt="RackWall's Snapmaker U1 page: the print job at 37% with Pause, and all four heads with their spools. Head 2 needs 181 g, has 190 g and is marked Close." class="block h-auto w-full" />
+                </div>
+                <div class="absolute bottom-0 right-0 w-[27%] rounded-3xl border border-rw-border-strong bg-rw-surface-elevated p-1.5 shadow-2xl">
+                  <img src="/u1/hero-phone-960.webp" srcset="/u1/hero-phone-480.webp 480w, /u1/hero-phone-960.webp 960w" sizes="(min-width: 900px) 15vw, 30vw" width="960" height="2078" fetchpriority="high" decoding="async" alt="The same U1 page on a phone, with Pause and the four heads." class="block h-auto w-full rounded-[1.1rem]" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+            </figure>
+            <!--/HERO_SCREENS-->
+            <!--HERO_PHOTO-->
+            <figure class="m-0">
+              <img src="/u1/hero-photo-1440.webp" srcset="/u1/hero-photo-720.webp 720w, /u1/hero-photo-1440.webp 1440w" sizes="(min-width: 900px) 58vw, 100vw" fetchpriority="high" decoding="async" alt="My own Snapmaker U1." class="block h-auto w-full rounded-xl border border-rw-border-strong shadow-2xl" />
+              <figcaption class="mt-3 text-center text-xs text-rw-text-muted">My own U1, on stock firmware</figcaption>
+            </figure>
+            <!--/HERO_PHOTO-->
+          </div>
         </div>
       </div>
 
-      <div class="mt-10">
-        <figure class="m-0 ">
-          <img src="/u1/short-head-1440.webp" srcset="/u1/short-head-720.webp 720w, /u1/short-head-1440.webp 1440w" sizes="(max-width: 800px) 100vw, 728px" width="1440" height="810" fetchpriority="high" decoding="async" alt="Head 2 on the U1 marked Short: the print needs 205 g and the White PLA spool has 190 g." class="block h-auto w-full rounded-xl border border-rw-border" />
-          <figcaption class="mt-2 text-center text-xs text-rw-text-muted">Sample data</figcaption>
-        </figure>
-      </div>
+      <ul class="mx-auto w-full max-w-6xl px-5 grid divide-y divide-rw-border min-[700px]:grid-cols-3 min-[700px]:divide-x min-[700px]:divide-y-0">
+        <li class="px-5 py-6 text-center">
+          <span class="block text-3xl font-semibold tracking-tight text-rw-text">4</span> <span class="mt-1 block text-sm text-rw-text-muted">heads tracked</span>
+        </li>
+        <li class="px-5 py-6 text-center">
+          <span class="block text-3xl font-semibold tracking-tight text-rw-text">0.043%</span> <span class="mt-1 block text-sm text-rw-text-muted">from the printer's own total, on one 20-hour print</span>
+        </li>
+        <li class="px-5 py-6 text-center">
+          <span class="block text-3xl font-semibold tracking-tight text-rw-text">Nothing installed</span> <span class="mt-1 block text-sm text-rw-text-muted">on the printer</span>
+        </li>
+      </ul>
 
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">Before you walk away</h2>
-        <p class="leading-relaxed text-rw-text-2">When a print starts, RackWall compares what the file needs from each head with what's left on that head's spool: enough, close or short.</p>
-      </section>
-
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">While it prints</h2>
-        <p class="leading-relaxed text-rw-text-2">See the head in use, all four temperatures on one timeline, and the time left. Pause and resume from your phone.</p>
-      </section>
-
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">After it finishes</h2>
-        <p class="leading-relaxed text-rw-text-2">Each head's use is measured from its own extrusion and shown beside the slicer's estimate. You check it, then save it to the right spools.</p>
-        <div class="mt-5">
-        <figure class="m-0 ">
-          <picture>
-            <source media="(max-width: 639px)" srcset="/u1/ledger-phone.webp" width="390" height="844" />
-            <img src="/u1/ledger-1440.webp" srcset="/u1/ledger-720.webp 720w, /u1/ledger-1440.webp 1440w" sizes="(max-width: 800px) 100vw, 728px" width="1440" height="900" loading="lazy" decoding="async" alt="The Ledger for a finished four-colour print, measured grams beside the slicer's: Head 1 Galaxy Black 148.8 g, slicer 149 g; Head 2 White 55.8 g, slicer 56 g; Head 3 Sunflower Yellow 49.6 g, slicer 50 g; Head 4 Lipstick Red 105.9 g, slicer 106 g." class="block h-auto w-full rounded-xl border border-rw-border" />
-          </picture>
-          <figcaption class="mt-2 text-center text-xs text-rw-text-muted">Sample data</figcaption>
-        </figure>
+      <section class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[900px]:gap-14 min-[900px]:py-20 min-[900px]:grid-cols-[2fr_3fr]">
+        <div class="">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Before you walk away</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">When a print starts, RackWall compares what the file needs from each head with what's left on that head's spool: enough, close or short.</p>
         </div>
-        <div class="mt-6">
-        <figure class="m-0 ">
-          <picture>
-            <source media="(max-width: 639px)" srcset="/u1/on-printers-phone.webp" width="390" height="1500" />
-            <img src="/u1/on-printers-1440.webp" srcset="/u1/on-printers-720.webp 720w, /u1/on-printers-1440.webp 1440w" sizes="(max-width: 800px) 100vw, 728px" width="1440" height="900" loading="lazy" decoding="async" alt="The filament page's On printers now group: Galaxy Black on the U1's Head 1 (also on a Prusa MK4), White on Head 2 and marked Low at 190 g, Sunflower Yellow on Head 3 and Lipstick Red on Head 4." class="block h-auto w-full rounded-xl border border-rw-border" />
-          </picture>
-          <figcaption class="mt-2 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        <figure class="m-0 min-w-0 ">
+          <picture><source media="(max-width: 639px)" srcset="/u1/on-printers-phone.webp" width="390" height="1500" /><img src="/u1/on-printers-1440.webp" srcset="/u1/on-printers-720.webp 720w, /u1/on-printers-1440.webp 1094w" sizes="(min-width: 900px) 660px, 100vw" width="1094" height="354" loading="lazy" decoding="async" alt="The filament page's On printers now group: Galaxy Black on the U1's Head 1 (also on a Prusa MK4), White on Head 2 and marked Low at 190 g, Sunflower Yellow on Head 3 and Lipstick Red on Head 4." class="block h-auto w-full rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
         </figure>
-        </div>
       </section>
 
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">One real print, measured</h2>
-        <p class="leading-relaxed text-rw-text-2">I've owned my U1 for about two weeks, so this is one print, not a long-term study. A 20-hour, four-colour print on my own U1, firmware 2.1.2.159.</p>
-        <div class="my-5 overflow-hidden rounded-xl border border-rw-border bg-rw-card">
-          <table class="w-full border-collapse text-sm tabular-nums text-rw-text-2">
+      <section class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[900px]:gap-14 min-[900px]:py-20 min-[900px]:grid-cols-[3fr_2fr]">
+        <div class="min-[900px]:order-2">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">While it prints</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">See the head in use, all four temperatures on one timeline, and the time left. Pause and resume from your phone.</p>
+        </div>
+        <figure class="m-0 min-w-0 min-[900px]:order-1">
+          <img src="/u1/while-960.webp" srcset="/u1/while-480.webp 480w, /u1/while-960.webp 960w" sizes="(min-width: 420px) 380px, 100vw" width="960" height="1000" loading="lazy" decoding="async" alt="The U1 on a phone: 37% done, 2h 53m remaining, Head 2 will be close, with Pause and Cancel, Head 3 at 220 °C and the bed at 65 °C." class="mx-auto block h-auto w-full max-w-[380px] rounded-xl border border-rw-border-strong" />
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <section class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[900px]:gap-14 min-[900px]:py-20 min-[900px]:grid-cols-[2fr_3fr]">
+        <div class="">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">After it finishes</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">Each head's use is measured from its own extrusion and shown beside the slicer's estimate. You check it, then save it to the right spools.</p>
+        </div>
+        <figure class="m-0 min-w-0 ">
+          <picture><source media="(max-width: 639px)" srcset="/u1/ledger-phone.webp" width="390" height="844" /><img src="/u1/ledger-1440.webp" srcset="/u1/ledger-1440.webp 611w" sizes="(min-width: 900px) 612px, 100vw" width="611" height="402" loading="lazy" decoding="async" alt="The Ledger for a finished four-colour print, measured grams beside the slicer's: Head 1 Galaxy Black 148.8 g, slicer 149 g; Head 2 White 55.8 g, slicer 56 g; Head 3 Sunflower Yellow 49.6 g, slicer 50 g; Head 4 Lipstick Red 105.9 g, slicer 106 g." class="mx-auto block h-auto w-full max-w-[612px] rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <section class="border-y border-rw-border bg-rw-surface">
+        <div class="mx-auto w-full max-w-6xl px-5 grid gap-x-14 gap-y-6 py-14 min-[900px]:grid-cols-[2fr_3fr] min-[900px]:py-24">
+          <div class="min-[900px]:self-end">
+            <h2 class="mb-4 text-3xl font-semibold tracking-tight text-rw-text min-[900px]:text-4xl">One real print, measured</h2>
+            <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">I've owned my U1 for about two weeks, so this is one print, not a long-term study. A 20-hour, four-colour print on my own U1, firmware 2.1.2.159.</p>
+          </div>
+          <div class="min-w-0 self-center overflow-hidden rounded-2xl border border-rw-accent-border bg-rw-card shadow-2xl min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1">
+          <table class="w-full border-collapse text-base tabular-nums min-[900px]:text-lg text-rw-text-2">
             <thead class="text-rw-text-muted">
-              <tr><th scope="col" class="px-4 py-2 text-left font-medium">Head</th><th scope="col" class="px-4 py-2 text-right font-medium">Measured</th><th scope="col" class="px-4 py-2 text-right font-medium">Slicer</th></tr>
+              <tr><th scope="col" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Head</th><th scope="col" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right font-medium">Measured</th><th scope="col" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right font-medium">Slicer</th></tr>
             </thead>
             <tbody>
             <tr class="border-t border-rw-border">
-              <th scope="row" class="px-4 py-2 text-left font-medium">Head 1</th><td class="px-4 py-2 text-right">149.68 g</td><td class="px-4 py-2 text-right">149.73 g</td>
+              <th scope="row" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Head 1</th><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">149.68 g</td><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">149.73 g</td>
             </tr>
             <tr class="border-t border-rw-border">
-              <th scope="row" class="px-4 py-2 text-left font-medium">Head 2</th><td class="px-4 py-2 text-right">56.18 g</td><td class="px-4 py-2 text-right">56.12 g</td>
+              <th scope="row" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Head 2</th><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">56.18 g</td><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">56.12 g</td>
             </tr>
             <tr class="border-t border-rw-border">
-              <th scope="row" class="px-4 py-2 text-left font-medium">Head 3</th><td class="px-4 py-2 text-right">49.23 g</td><td class="px-4 py-2 text-right">49.23 g</td>
+              <th scope="row" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Head 3</th><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">49.23 g</td><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">49.23 g</td>
             </tr>
             <tr class="border-t border-rw-border">
-              <th scope="row" class="px-4 py-2 text-left font-medium">Head 4</th><td class="px-4 py-2 text-right">106.44 g</td><td class="px-4 py-2 text-right">106.46 g</td>
+              <th scope="row" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Head 4</th><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">106.44 g</td><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">106.46 g</td>
             </tr>
             <tr class="border-t border-rw-border font-semibold text-rw-text">
-              <th scope="row" class="px-4 py-2 text-left font-medium">Total</th><td class="px-4 py-2 text-right">361.53 g</td><td class="px-4 py-2 text-right">361.54 g</td>
+              <th scope="row" class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-left font-medium">Total</th><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">361.53 g</td><td class="px-4 py-3 min-[900px]:px-6 min-[900px]:py-4 text-right">361.54 g</td>
             </tr>
             </tbody>
           </table>
+          </div>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg min-[900px]:self-start">The four heads added up to within 0.043% of the printer's own total. Then I weighed the spools: they had lost 371 g, about 9.5 g more, nearly all on one head. I don't know why yet, and I'm still measuring.</p>
         </div>
-        <p class="leading-relaxed text-rw-text-2">The four heads added up to within 0.043% of the printer's own total. Then I weighed the spools: they had lost 371 g, about 9.5 g more, nearly all on one head. I don't know why yet, and I'm still measuring.</p>
       </section>
 
-      <section class="mt-14">
+      <div class="mx-auto w-full max-w-6xl px-5 grid gap-12 py-16 min-[900px]:grid-cols-2">
+      <section>
         <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">What it doesn't do yet</h2>
         <ul class="list-disc space-y-2 pl-5 leading-relaxed text-rw-text-2">
           <li>Start a print on the U1. You start it at the printer or from your slicer.</li>
@@ -124,29 +162,31 @@
           <li>Prove Auto-Refill handoffs. They work on a simulator, but I haven't tested them on a real printer.</li>
         </ul>
       </section>
+      <section>
+        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">How it's built</h2>
+        <p class="leading-relaxed text-rw-text-2">I'm a software development manager with about 30 years in tech. I design RackWall, decide how it should behave and test it on my own printers. AI tools write the code. Every change has to pass an automated test suite of about 2,900 tests before it ships.</p>
+      </section>
+      </div>
 
-      <section class="mt-14 rounded-2xl border border-rw-accent-border bg-rw-accent-soft p-6 sm:p-8">
+      <div class="mx-auto w-full max-w-6xl px-5">
+      <section class="rounded-2xl border border-rw-accent-border bg-rw-accent-soft p-6 sm:p-8">
         <div class="mb-4 inline-flex size-11 items-center justify-center rounded-lg bg-rw-card text-rw-accent">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
         </div>
         <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">Coming soon: RackWall on a Raspberry Pi</h2>
         <p class="leading-relaxed text-rw-text-2">Give your workshop its own little server. One command sets up RackWall on a Raspberry Pi, with no PC left running. The installer already works on my Pi 4 and Pi 5, including on a Pi that's also running OctoPrint. It's planned for the early 2027 beta.</p>
       </section>
+      </div>
 
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">How it's built</h2>
-        <p class="leading-relaxed text-rw-text-2">I'm a software development manager with about 30 years in tech. I design RackWall, decide how it should behave and test it on my own printers. AI tools write the code. Every change has to pass an automated test suite of about 2,900 tests before it ships.</p>
-      </section>
-
-      <section class="mt-14">
-        <h2 class="mb-3 text-xl font-semibold tracking-tight text-rw-text">Get early access</h2>
-        <p class="leading-relaxed text-rw-text-2">RackWall isn't public yet. It's closed source while I harden it, and I'm planning an installable beta for early 2027, for Docker and Raspberry Pi. Own a U1 and want to try it early? Reply to my contest post on the Snapmaker forum and tell me what you'd run it on. Until then, the <a href="https://demo.rackwall.org" class="text-rw-accent hover:underline">demo</a> runs in your browser with sample data.</p>
+      <section class="mx-auto max-w-3xl px-5 py-20 text-center">
+        <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Get early access</h2>
+        <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">RackWall isn't public yet. It's closed source while I harden it, and I'm planning an installable beta for early 2027, for Docker and Raspberry Pi. Own a U1 and want to try it early? Reply to my contest post on the Snapmaker forum and tell me what you'd run it on. Until then, the <a href="https://demo.rackwall.org" class="text-rw-accent hover:underline">demo</a> runs in your browser with sample data.</p>
         <!--EARLY_ACCESS_SECTION-->
       </section>
     </main>
 
-    <footer class="border-t border-rw-border px-5 py-10">
-      <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 sm:flex-row sm:justify-between">
+    <footer class="border-t border-rw-border py-10">
+      <div class="mx-auto w-full max-w-6xl px-5 flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
         <a href="/"><img src="../src/assets/rackwall-logo-mark-dark.svg" alt="RackWall home" class="h-7 w-auto" /></a>
         <a href="https://demo.rackwall.org" class="text-xs text-rw-text-muted hover:text-rw-text">Live demo</a>
       </div>
