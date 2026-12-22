@@ -3,12 +3,7 @@ import navLogo from "./assets/rackwall-logo-horizontal-dark.svg";
 import footerMark from "./assets/rackwall-logo-mark-dark.svg";
 import ScreenshotLightbox from "./components/ScreenshotLightbox";
 
-const GITHUB_URL = "https://github.com/BobToTheRob/rackwall";
 const DEMO_URL = "https://demo.rackwall.org";
-const README_URL = `${GITHUB_URL}#readme`;
-const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
-const ROADMAP_URL = `${GITHUB_URL}/blob/main/ROADMAP.md`;
-const DOCKER_INSTALL_URL = "https://docs.docker.com/get-started/get-docker/";
 
 /* ── Hero wordmark — LIVE TEXT, not baked into the hero render.
    "Rack" near-white, "Wall" brand purple. Inter 600, tight tracking.
@@ -84,14 +79,6 @@ function IconMinus() {
     </svg>
   );
 }
-function GithubIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-    </svg>
-  );
-}
-
 const FEATURES = [
   {
     icon: <IconSpool />,
@@ -112,7 +99,7 @@ const FEATURES = [
   {
     icon: <IconPrinter />,
     title: "Printer status",
-    body: "Live OctoPrint integration: state, progress, temps, camera, maintenance log, and print history — with automatic filament deduction on completed prints.",
+    body: "Live OctoPrint and Moonraker/Klipper integration: state, progress, temps, camera, maintenance log, and print history. Filament deduction you can see and undo.",
     accent: {
       src: "/screens/accents/printer-card",
       widths: [280, 560],
@@ -164,7 +151,7 @@ const SCREENSHOT_WIDTHS = [640, 1024, 1440];
 const SCREENSHOT_NATIVE = { width: 2880, height: 1800 };
 
 const STATUS_SOLID = [
-  "Real test suite (114 tests) — correctness math, the deduction engine, migrations, schema round-trips, the auth seam",
+  "Real test suite (about 2,900 tests) — correctness math, the deduction engine, migrations, schema round-trips, the auth seam",
   "Single-user authentication — session login + API tokens for machine clients",
   "Uploaded photos gated behind the same login as everything else",
   "No secrets round-trip to the browser — API keys stay server-side",
@@ -174,7 +161,6 @@ const STATUS_NOT_YET = [
   "No rate limiting on login",
   "No 2FA — password only",
   "Plain HTTP by default (session cookies aren't Secure unless you front it with TLS)",
-  "Sessions are in-memory — a restart logs everyone out",
   "API tokens don't expire (revoking is the lifecycle control)",
 ];
 
@@ -196,15 +182,6 @@ export default function App() {
               className="rounded-md px-3 py-1.5 text-sm text-rw-text-2 transition-colors hover:text-rw-text"
             >
               Try the demo
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-md border border-rw-border px-3 py-1.5 text-sm text-rw-text-2 transition-colors hover:border-rw-border-strong hover:text-rw-text"
-            >
-              <GithubIcon />
-              GitHub
             </a>
           </div>
         </div>
@@ -256,16 +233,11 @@ export default function App() {
           >
             Try the live demo
           </a>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-rw-border px-6 py-3 text-sm font-semibold text-rw-text transition-colors hover:border-rw-border-strong"
-          >
-            <GithubIcon />
-            View on GitHub
-          </a>
         </div>
+
+        <a href="/u1/" className="relative z-10 mt-5 max-w-lg text-sm text-rw-text-2 hover:underline">
+          Using a Snapmaker U1? <span className="text-rw-accent">See what RackWall does with it →</span>
+        </a>
       </section>
 
       {/* ── Jump-link nav ─────────────────────────────────────────────────── */}
@@ -276,9 +248,6 @@ export default function App() {
           </a>
           <a href="#screenshots" className="text-rw-text-2 transition-colors hover:text-rw-text">
             See it in action
-          </a>
-          <a href="#install" className="text-rw-text-2 transition-colors hover:text-rw-text">
-            Run it yourself
           </a>
           <a href="#status" className="text-rw-text-2 transition-colors hover:text-rw-text">
             Honest status
@@ -356,82 +325,17 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── Install — OctoPrint-style, the centerpiece ───────────────────── */}
-      <section id="install" className="border-t border-rw-border bg-rw-surface px-5 py-20 scroll-mt-20">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="mb-2 text-center text-2xl font-semibold tracking-tight text-rw-text">
-            Run it yourself
-          </h2>
-          <p className="mb-10 text-center text-sm text-rw-text-muted">
-            Self-hosted, open source, $0 hosting. Build, migrate, and a healthy stack in under
-            two minutes on a cold machine.
-          </p>
-
-          <div className="mb-8 rounded-xl border border-rw-border bg-rw-card p-5">
-            <h3 className="mb-2.5 text-sm font-semibold text-rw-text">Requirements</h3>
-            <ul className="space-y-1.5 text-sm text-rw-text-2">
-              <li>
-                <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
-                  Git
-                </a>
-              </li>
-              <li>
-                <strong className="font-medium text-rw-text">Docker.</strong> On Windows:
-                Docker Desktop with the WSL 2 backend (the installer default). This may require
-                enabling virtualization in your BIOS and a restart — if the installer says
-                "Virtualization support not detected," that's what it means.{" "}
-                <a href={DOCKER_INSTALL_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
-                  Docker's install docs
-                </a>
-                .
-              </li>
-            </ul>
-          </div>
-
-          <pre className="mb-6 overflow-x-auto rounded-xl border border-rw-border bg-rw-surface-elevated p-5 font-mono text-sm leading-relaxed text-rw-text-2">
-{`git clone https://github.com/BobToTheRob/rackwall.git
-cd rackwall
-docker compose -f infra/docker-compose.yml up --build`}
-          </pre>
-
-          <p className="mb-6 text-sm leading-relaxed text-rw-text-2">
-            Then open <code className="rounded bg-rw-surface-elevated px-1.5 py-0.5 text-rw-text">http://&lt;host-ip&gt;:8080</code>{" "}
-            from any device on your LAN and create your password — first launch shows a
-            "create your password" screen, there is no default password.
-          </p>
-
-          <div className="space-y-3">
-            <div className="rounded-lg border border-rw-border-strong bg-rw-warning-soft p-4 text-sm leading-relaxed text-rw-text-2">
-              <strong className="font-semibold text-rw-text">Set <code className="rounded bg-rw-surface-elevated px-1 py-0.5">SESSION_SECRET</code> for anything beyond a quick trial.</strong>{" "}
-              Without it, a random secret is generated on every container start and every
-              restart logs you out. See the README's Configuration section.
-            </div>
-
-            <div className="rounded-lg border border-rw-border bg-rw-surface-elevated p-4 text-sm leading-relaxed text-rw-text-2">
-              A fresh install starts <strong className="font-medium text-rw-text">completely empty</strong> —
-              no seeded spools, no sample data. To load a demo dataset to click around:
-              <pre className="mt-2.5 overflow-x-auto rounded-lg bg-rw-app px-3.5 py-2.5 font-mono text-xs text-rw-text-2">
-{`docker compose -f infra/docker-compose.yml exec api pnpm --filter @filament/db seed:demo`}
-              </pre>
-              Idempotent — safe to run again later. Or just use the{" "}
-              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
-                live demo
-              </a>{" "}
-              — no install needed.
-            </div>
-          </div>
-
-          <div className="mt-8 text-center">
-            <a
-              href={README_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-rw-accent hover:underline"
-            >
-              Full README — configuration, local dev, security model →
-            </a>
-          </div>
-        </div>
+      {/* ── Availability ──────────────────────────────────────────────────── */}
+      <section className="border-t border-rw-border bg-rw-surface px-5 py-16">
+        <p className="mx-auto max-w-2xl text-center text-base leading-relaxed text-rw-text-2">
+          RackWall is self-hosted and runs in Docker or on a Raspberry Pi. It isn't public yet. A
+          public beta is planned for early 2027. A one-command Raspberry Pi installer is coming with
+          the beta. Until then, try the{" "}
+          <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
+            live demo
+          </a>
+          .
+        </p>
       </section>
 
       {/* ── Honest status ─────────────────────────────────────────────────── */}
@@ -475,13 +379,6 @@ docker compose -f infra/docker-compose.yml up --build`}
           </div>
         </div>
 
-        <p className="mt-8 text-center text-sm text-rw-text-muted">
-          Full threat model in{" "}
-          <a href={`${GITHUB_URL}/blob/main/SECURITY.md`} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
-            SECURITY.md
-          </a>
-          . AGPL-3.0 licensed — the same license OctoPrint uses.
-        </p>
       </section>
 
       {/* ── Footer ────────────────────────────────────────────────────────── */}
@@ -491,16 +388,6 @@ docker compose -f infra/docker-compose.yml up --build`}
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-rw-text-muted">
             <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-rw-text">
               Live demo
-            </a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-rw-text">
-              <GithubIcon size={14} />
-              GitHub
-            </a>
-            <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-rw-text">
-              AGPL-3.0
-            </a>
-            <a href={ROADMAP_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-rw-text">
-              Roadmap
             </a>
           </div>
         </div>

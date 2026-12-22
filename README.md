@@ -1,6 +1,6 @@
 # rackwall-website
 
-Landing page for [RackWall](https://github.com/BobToTheRob/filament-manager) — a self-hosted filament inventory and maker workshop companion.
+Landing page for [RackWall](https://rackwall.org) — a self-hosted filament inventory and maker workshop companion.
 
 ## Stack
 
