@@ -1,5 +1,4 @@
 import { defineConfig, type Plugin } from "vite";
-import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 // Links that aren't known yet. While one is empty, /u1/ shows no button for it.
@@ -37,7 +36,7 @@ function optionalButtons(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), react(), optionalButtons()],
+  plugins: [tailwindcss(), optionalButtons()],
   build: {
     rollupOptions: {
       input: { main: "index.html", u1: "u1/index.html" },

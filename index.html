@@ -7,20 +7,171 @@
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view.</title>
-    <meta name="description" content="RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view." />
+    <title>RackWall: Your whole 3D printing workshop, in view.</title>
+    <meta name="description" content="RackWall is a self-hosted 3D printing workshop manager. Every spool, every printer, every print, in one place." />
+    <link rel="canonical" href="https://rackwall.org/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rackwall.org" />
-    <meta property="og:title" content="RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view." />
-    <meta property="og:description" content="RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view." />
+    <meta property="og:url" content="https://rackwall.org/" />
+    <meta property="og:title" content="RackWall: Your whole 3D printing workshop, in view." />
+    <meta property="og:description" content="RackWall is a self-hosted 3D printing workshop manager. Every spool, every printer, every print, in one place." />
+    <meta property="og:image" content="https://rackwall.org/home/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Your whole 3D printing workshop, in view. Below it, RackWall's Overview page. Sample data." />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view." />
-    <meta name="twitter:description" content="RackWall is a self-hosted 3D-printing workshop manager that keeps your materials, machines, recipes, and project history in view." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RackWall: Your whole 3D printing workshop, in view." />
+    <meta name="twitter:description" content="RackWall is a self-hosted 3D printing workshop manager. Every spool, every printer, every print, in one place." />
+    <meta name="twitter:image" content="https://rackwall.org/home/og.jpg" />
+
+    <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="border-b border-rw-border">
+      <div class="mx-auto w-full max-w-6xl px-5 flex items-center justify-between py-3">
+        <a href="/"><img src="./src/assets/rackwall-logo-horizontal-dark.svg" alt="RackWall home" class="h-8 w-auto" /></a>
+        <nav class="flex items-center gap-1">
+          <a href="/u1/" class="rounded-md px-3 py-1.5 text-sm text-rw-text-2 hover:text-rw-text">Snapmaker U1</a>
+          <a href="https://demo.rackwall.org" target="_blank" rel="noopener noreferrer" class="rounded-md px-3 py-1.5 text-sm text-rw-text-2 hover:text-rw-text">Try the demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="relative isolate overflow-hidden">
+        <div class="mx-auto w-full max-w-6xl px-5 grid items-center gap-10 py-12 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:py-20">
+          <div class="text-center min-[900px]:text-left">
+            <h1 class="text-balance text-4xl font-semibold leading-tight tracking-tight text-rw-text min-[1100px]:text-5xl">Your whole 3D printing workshop, in view.</h1>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-rw-text-2">Every spool, every printer, every print, in one place.</p>
+            <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row min-[900px]:justify-start">
+              <a href="https://demo.rackwall.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg bg-rw-accent px-6 py-3 text-sm font-semibold text-rw-on-accent hover:opacity-90">Try the live demo</a>
+            </div>
+            <a href="/u1/" class="mt-5 inline-block text-sm text-rw-text-2 hover:underline">Using a Snapmaker U1? <span class="text-rw-accent">See what RackWall does with it →</span></a>
+          </div>
+
+          <div class="relative min-w-0">
+            <div aria-hidden="true" class="absolute -inset-12 -z-10" style="background: radial-gradient(closest-side, color-mix(in srgb, var(--rw-accent) 45%, transparent), transparent)"></div>
+            <figure class="m-0">
+              <div class="relative pb-10 pr-3">
+                <div class="overflow-hidden rounded-xl border border-rw-border-strong bg-rw-surface-elevated shadow-2xl">
+                  <div aria-hidden="true" class="flex items-center gap-1.5 border-b border-rw-border px-3 py-2"><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="size-2.5 rounded-full bg-rw-border-strong"></span><span class="ml-3 h-4 flex-1 rounded bg-rw-app"></span></div>
+                  <img src="/home/hero-screen-1440.webp" srcset="/home/hero-screen-720.webp 720w, /home/hero-screen-1440.webp 1440w" sizes="(min-width: 900px) 55vw, 100vw" width="1440" height="968" fetchpriority="high" decoding="async" alt="RackWall's Overview: 17 spools, 9.96 kg on hand and three printers, two of them printing, with a warning that the Snapmaker U1's Head 2 won't finish its print." class="block h-auto w-full" />
+                </div>
+                <div class="absolute bottom-0 right-0 w-[27%] rounded-3xl border border-rw-border-strong bg-rw-surface-elevated p-1.5 shadow-2xl">
+                  <img src="/home/hero-phone-780.webp" srcset="/home/hero-phone-390.webp 390w, /home/hero-phone-780.webp 780w" sizes="(min-width: 900px) 15vw, 30vw" width="780" height="1688" fetchpriority="high" decoding="async" alt="The same Overview on a phone." class="block h-auto w-full rounded-[1.1rem]" />
+                </div>
+              </div>
+              <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <section class="border-y border-rw-border bg-rw-surface">
+        <div class="mx-auto max-w-3xl px-5 py-14 text-center min-[900px]:py-20">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Why I built it</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">My spool collection was getting out of hand, and I had no good way to check what I owned. I wanted to look in on a print from my phone and start the next one. Then I added more printers, and I didn't want a different app for each.</p>
+        </div>
+      </section>
+
+      <section id="filament" class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[1100px]:gap-12 min-[1100px]:py-20 min-[1100px]:grid-cols-[1fr_3fr]">
+        <div class="">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Your filament</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">Every spool you own, with what's left in grams and which printer it's on. Low spools are flagged, and what you have on hand is totalled.</p>
+        </div>
+        <figure class="m-0 min-w-0 ">
+          <picture><source media="(max-width: 639px)" srcset="/home/filament-phone-480.webp 480w, /home/filament-phone-960.webp 960w" sizes="100vw" width="960" height="1936" /><img src="/home/filament-2024.webp" srcset="/home/filament-960.webp 960w, /home/filament-2024.webp 2024w" sizes="(min-width: 1100px) 800px, 100vw" width="2024" height="1200" loading="lazy" decoding="async" alt="The filament page: four spools on printers, Galaxy Black, White (marked Low at 190 g), Sunflower Yellow and Lipstick Red." class="block h-auto w-full rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <section id="printers" class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[1100px]:gap-12 min-[1100px]:py-20 min-[1100px]:grid-cols-[3fr_1fr]">
+        <div class="min-[1100px]:order-2">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Your printers</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">OctoPrint and Klipper printers on one screen: what's printing, how far along it is and when it'll be done. Pause or cancel from your phone.</p>
+        </div>
+        <figure class="m-0 min-w-0 min-[1100px]:order-1">
+          <picture><source media="(max-width: 639px)" srcset="/home/printers-phone-480.webp 480w, /home/printers-phone-960.webp 960w" sizes="100vw" width="960" height="1005" /><img src="/home/printers-2024.webp" srcset="/home/printers-960.webp 960w, /home/printers-2024.webp 2024w" sizes="(min-width: 1100px) 800px, 100vw" width="2024" height="484" loading="lazy" decoding="async" alt="Three printers: a Snapmaker U1 at 37%, a Voron 2.4 that is ready and a Prusa MK4 at 64%." class="block h-auto w-full rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <section id="prints" class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[1100px]:gap-12 min-[1100px]:py-20 min-[1100px]:grid-cols-[1fr_1fr]">
+        <div class="">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Your prints and what they used</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">Recent prints are listed with the grams they used and the spool they came from. Anything RackWall isn't sure of waits in the Ledger for you to check and save.</p>
+        </div>
+        <figure class="m-0 min-w-0 ">
+          <picture><source media="(max-width: 639px)" srcset="/home/prints-phone-480.webp 480w, /home/prints-phone-960.webp 960w" sizes="100vw" width="960" height="876" /><img src="/home/prints-976.webp" srcset="/home/prints-976.webp 976w" sizes="(min-width: 1100px) 560px, 100vw" width="976" height="660" loading="lazy" decoding="async" alt="Recent prints: koi coasters 122 g, chess set 191 g and parrot figurine 123 g from Galaxy Black, two more without an amount, and 5 prints to resolve in the Ledger." class="mx-auto block h-auto w-full max-w-[560px] rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <section id="models" class="mx-auto w-full max-w-6xl px-5 grid items-center gap-8 py-12 min-[1100px]:gap-12 min-[1100px]:py-20 min-[1100px]:grid-cols-[3fr_1fr]">
+        <div class="min-[1100px]:order-2">
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Your models</h2>
+          <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">Each model keeps its files, tags, source and print history together. Where there's a G-code file, you can start a print from the model.</p>
+        </div>
+        <figure class="m-0 min-w-0 min-[1100px]:order-1">
+          <picture><source media="(max-width: 639px)" srcset="/home/models-phone-480.webp 480w, /home/models-phone-960.webp 960w" sizes="100vw" width="960" height="1647" /><img src="/home/models-2024.webp" srcset="/home/models-960.webp 960w, /home/models-2024.webp 2024w" sizes="(min-width: 1100px) 800px, 100vw" width="2024" height="632" loading="lazy" decoding="async" alt="The model library: cards for an articulated dragon, a calibration cube, a vase mode lamp and others, with their source, file count, last print date and tags." class="block h-auto w-full rounded-xl border border-rw-border-strong" /></picture>
+          <figcaption class="mt-3 text-center text-xs text-rw-text-muted">Sample data</figcaption>
+        </figure>
+      </section>
+
+      <div class="mx-auto w-full max-w-6xl px-5 py-8">
+        <section class="flex flex-col items-center gap-5 rounded-2xl border border-rw-accent-border bg-rw-accent-soft p-8 text-center">
+          <h2 class="text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Using a Snapmaker U1?</h2>
+          <a href="/u1/" class="inline-flex items-center justify-center rounded-lg bg-rw-accent px-6 py-3 text-sm font-semibold text-rw-on-accent hover:opacity-90">See what RackWall does with it</a>
+        </section>
+      </div>
+
+      <section class="mx-auto max-w-3xl px-5 py-14 text-center">
+        <h2 class="mb-4 text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">AI assistant</h2>
+        <p class="leading-relaxed text-rw-text-2 min-[900px]:text-lg">Bring your own Anthropic API key and ask about your filament, spool drying, print settings or material selection.</p>
+      </section>
+
+      <section class="border-y border-rw-border bg-rw-surface px-5 py-16">
+        <p class="mx-auto max-w-2xl text-center text-base leading-relaxed text-rw-text-2">RackWall is self-hosted and runs in Docker or on a Raspberry Pi. It isn't public yet. A public beta is planned for early 2027. A one-command Raspberry Pi installer is coming with the beta. Until then, try the <a href="https://demo.rackwall.org" target="_blank" rel="noopener noreferrer" class="text-rw-accent hover:underline">live demo</a>.</p>
+      </section>
+
+      <section id="status" class="mx-auto max-w-3xl px-5 py-20">
+        <div class="mb-8 text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-rw-warning-soft bg-rw-warning-soft px-3 py-1 text-xs font-medium text-rw-warning">Actively developed · pre-1.0</span>
+        </div>
+        <h2 class="mb-3 text-center text-2xl font-semibold tracking-tight text-rw-text min-[900px]:text-3xl">Honest status</h2>
+        <p class="mb-10 text-center text-sm leading-relaxed text-rw-text-muted">RackWall is designed for a trusted LAN, single user, behind your own firewall. It is <strong class="font-medium text-rw-text-2">not yet hardened for public internet exposure</strong> — don't port-forward it to the open internet.</p>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <h3 class="mb-3 text-sm font-semibold text-rw-success">What's real</h3>
+            <ul class="space-y-2.5">
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Real test suite (about 2,900 tests) — correctness math, the deduction engine, migrations, schema round-trips, the auth seam</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Single-user authentication — session login + API tokens for machine clients</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Uploaded photos gated behind the same login as everything else</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>No secrets round-trip to the browser — API keys stay server-side</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mb-3 text-sm font-semibold text-rw-text-muted">Not hardened yet</h3>
+            <ul class="space-y-2.5">
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-text-faint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>No rate limiting on login</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-text-faint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>No 2FA — password only</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-text-faint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Plain HTTP by default (session cookies aren't Secure unless you front it with TLS)</li>
+              <li class="flex gap-2.5 text-sm leading-relaxed text-rw-text-2"><span class="mt-0.5 shrink-0 text-rw-text-faint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>API tokens don't expire (revoking is the lifecycle control)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-rw-border py-10">
+      <div class="mx-auto w-full max-w-6xl px-5 flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
+        <a href="/"><img src="./src/assets/rackwall-logo-mark-dark.svg" alt="RackWall home" class="h-7 w-auto" /></a>
+        <div class="flex gap-5 text-xs text-rw-text-muted">
+          <a href="/u1/" class="hover:text-rw-text">Snapmaker U1</a>
+          <a href="https://demo.rackwall.org" target="_blank" rel="noopener noreferrer" class="hover:text-rw-text">Live demo</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

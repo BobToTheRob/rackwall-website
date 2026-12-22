@@ -4,7 +4,7 @@ Landing page for [RackWall](https://rackwall.org) — a self-hosted filament inv
 
 ## Stack
 
-- Vite + React 19 + TypeScript
+- Vite, building two static pages (`index.html` and `u1/index.html`) with no JavaScript
 - Tailwind v4 (`@tailwindcss/vite` plugin, `@theme inline` token setup)
 - Inter via `@fontsource/inter`
 - pnpm
@@ -35,4 +35,4 @@ The site will eventually serve at **rackwall.org** (DNS wiring is a manual step 
 
 ## Brand
 
-Design tokens (`--rw-*`) and the dot-grid mark (`RackWallLoader`) are copied from the `filament-manager` app and kept in sync manually. Illuminated-workshop (dark) is the default theme; daylight-workshop tokens are included for future use.
+Design tokens (`--rw-*`) are copied from the `filament-manager` app and kept in sync manually. Illuminated-workshop (dark) is the default theme; daylight-workshop tokens are included for future use.
