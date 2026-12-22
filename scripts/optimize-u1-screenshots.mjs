@@ -55,10 +55,30 @@ await make("ledger-wide.png", "ledger", [960, 1624]);
 await make("ledger-phone.png", "ledger-phone", [480, 1074]);
 if (existsSync(input("hero-photo.jpg"))) await make("hero-photo.jpg", "hero-photo", [720, 1440]);
 
-// Social preview, 1200x630. JPEG, because not every link previewer reads WebP.
+// Social preview, 1200x630: the headline above the top of the hero picture.
+// JPEG, because not every link previewer reads WebP.
+const HEADLINE = "Your whole workshop in view.\nNow with all four U1 heads.";
 const social = existsSync(input("hero-photo.jpg")) ? "hero-photo.jpg" : "u1-printer-page-1440.png";
-await sharp(input(social))
-  .resize({ width: 1200, height: 630, fit: "cover", position: "top" })
-  .jpeg({ quality: 86 })
+const headline = await sharp({
+  text: {
+    text: `<span foreground="#f7f7fb">${HEADLINE}</span>`,
+    font: "Inter Semi-Bold 40",
+    fontfile: path.resolve("node_modules/@fontsource/inter/files/inter-latin-600-normal.woff"),
+    dpi: 96,
+    rgba: true,
+  },
+})
+  .png()
+  .toBuffer();
+const picture = await sharp(input(social))
+  .resize({ width: 1088 })
+  .extract({ left: 0, top: 0, width: 1088, height: 438 })
+  .toBuffer();
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#0b0d12" } })
+  .composite([
+    { input: headline, left: 56, top: 40 },
+    { input: picture, left: 56, top: 192 },
+  ])
+  .jpeg({ quality: 88 })
   .toFile(path.join(outDir, "og.jpg"));
 console.log("  og.jpg  1200x630");
