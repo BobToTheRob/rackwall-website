@@ -329,7 +329,8 @@ export default function App() {
       <section className="border-t border-rw-border bg-rw-surface px-5 py-16">
         <p className="mx-auto max-w-2xl text-center text-base leading-relaxed text-rw-text-2">
           RackWall is self-hosted and runs in Docker or on a Raspberry Pi. It isn't public yet. A
-          public beta is planned for early 2027. Until then, try the{" "}
+          public beta is planned for early 2027. A one-command Raspberry Pi installer is coming with
+          the beta. Until then, try the{" "}
           <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-rw-accent hover:underline">
             live demo
           </a>
