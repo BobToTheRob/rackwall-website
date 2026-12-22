@@ -5,6 +5,7 @@
 // Usage: node scripts/optimize-u1-screenshots.mjs <input-dir>
 // Only the generated output is committed. <input-dir> holds:
 //   u1-printer-page-1440.png, u1-printer-page-390.png   the demo's U1 page
+//   temps-wide.png, temps-phone.png                    the temperature graph
 //   filament-wide.png, filament-phone.webp             "On printers now", cropped
 //   ledger-wide.png, ledger-phone.png                  the Ledger's panel, cropped
 //   hero-photo.jpg   optional: the photo of the printer (HERO = "photo")
@@ -24,21 +25,14 @@ const outDir = path.resolve("public/u1");
 await mkdir(outDir, { recursive: true });
 const input = (file) => path.join(inputDir, file);
 
-// "While it prints" shows part of the printer page: the job and the four heads.
-// Check these when a new picture moves things.
-const JOB_AND_HEADS = {
-  wide: { left: 288, top: 229, width: 643, height: 493 },
-  phone: { left: 16, top: 253, width: 358, height: 734 },
-};
-
 async function write(image, name) {
   const info = await image.webp({ quality: 82 }).toFile(path.join(outDir, name));
   console.log(`  ${name}  ${info.width}x${info.height}`);
 }
 
 /** One file per width, never scaled up; without widths, the source's own. */
-async function make(file, name, widths, crop) {
-  const source = () => (crop ? sharp(input(file)).extract(crop) : sharp(input(file)));
+async function make(file, name, widths) {
+  const source = () => sharp(input(file));
   if (!widths) return write(source(), `${name}.webp`);
   for (const width of widths) {
     await write(source().resize({ width, withoutEnlargement: true }), `${name}-${width}.webp`);
@@ -47,8 +41,8 @@ async function make(file, name, widths, crop) {
 
 await make("u1-printer-page-1440.png", "hero-screen", [720, 1440]);
 await make("u1-printer-page-390.png", "hero-phone");
-await make("u1-printer-page-1440.png", "while", undefined, JOB_AND_HEADS.wide);
-await make("u1-printer-page-390.png", "while-phone", undefined, JOB_AND_HEADS.phone);
+await make("temps-wide.png", "temps", [960, 1624]);
+await make("temps-phone.png", "temps-phone", [480, 1074]);
 await make("filament-wide.png", "on-printers", [960, 1952]);
 await make("filament-phone.webp", "on-printers-phone", [480, 1029]);
 await make("ledger-wide.png", "ledger", [960, 1624]);
