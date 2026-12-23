@@ -8,7 +8,7 @@ const EARLY_ACCESS_URL: string = "https://forum.snapmaker.com/t/45321";
 
 // /u1/'s hero picture: the demo's screens, or the photo of the real printer
 // (public/u1/hero-photo-*.webp, made by scripts/optimize-u1-screenshots.mjs).
-const HERO: "screens" | "photo" = "screens";
+const HERO: "screens" | "photo" = "photo";
 
 /** A secondary button in the page's style, or nothing without a link. */
 function button(url: string, label: string): string {

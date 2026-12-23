@@ -68,7 +68,7 @@ const headline = await sharp({
 const picture = await sharp(input(social))
   .rotate()
   .resize({ width: 1088 })
-  .extract({ left: 0, top: 0, width: 1088, height: 438 })
+  .extract({ left: 0, top: social === "hero-photo.jpg" ? 40 : 0, width: 1088, height: 438 })
   .toBuffer();
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#0b0d12" } })
   .composite([
