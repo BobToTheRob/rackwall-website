@@ -32,7 +32,8 @@ async function write(image, name) {
 
 /** One file per width, never scaled up; without widths, the source's own. */
 async function make(file, name, widths) {
-  const source = () => sharp(input(file));
+  // rotate() applies a photo's orientation; no metadata is written to the output.
+  const source = () => sharp(input(file)).rotate();
   if (!widths) return write(source(), `${name}.webp`);
   for (const width of widths) {
     await write(source().resize({ width, withoutEnlargement: true }), `${name}-${width}.webp`);
@@ -51,7 +52,7 @@ if (existsSync(input("hero-photo.jpg"))) await make("hero-photo.jpg", "hero-phot
 
 // Social preview, 1200x630: the headline above the top of the hero picture.
 // JPEG, because not every link previewer reads WebP.
-const HEADLINE = "Your whole workshop in view.\nNow with all four U1 heads.";
+const HEADLINE = "All my spools. All my printers.\nOne app.";
 const social = existsSync(input("hero-photo.jpg")) ? "hero-photo.jpg" : "u1-printer-page-1440.png";
 const headline = await sharp({
   text: {
@@ -65,8 +66,9 @@ const headline = await sharp({
   .png()
   .toBuffer();
 const picture = await sharp(input(social))
+  .rotate()
   .resize({ width: 1088 })
-  .extract({ left: 0, top: 0, width: 1088, height: 438 })
+  .extract({ left: 0, top: social === "hero-photo.jpg" ? 40 : 0, width: 1088, height: 438 })
   .toBuffer();
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#0b0d12" } })
   .composite([

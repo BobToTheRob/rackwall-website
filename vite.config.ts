@@ -2,13 +2,13 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Links that aren't known yet. While one is empty, /u1/ shows no button for it.
-const VIDEO_URL: string = "";
-const EARLY_ACCESS_URL: string = "";
+// /u1/'s outside links. While one is empty, the page shows no button for it.
+const VIDEO_URL: string = "https://youtu.be/wOxtikYauBE";
+const EARLY_ACCESS_URL: string = "https://forum.snapmaker.com/t/45321";
 
 // /u1/'s hero picture: the demo's screens, or the photo of the real printer
 // (public/u1/hero-photo-*.webp, made by scripts/optimize-u1-screenshots.mjs).
-const HERO: "screens" | "photo" = "screens";
+const HERO: "screens" | "photo" = "photo";
 
 /** A secondary button in the page's style, or nothing without a link. */
 function button(url: string, label: string): string {
@@ -32,7 +32,7 @@ function optionalButtons(): Plugin {
       hero(html)
         .replace("<!--VIDEO_BUTTON-->", button(VIDEO_URL, "Watch the video"))
         .replace("<!--EARLY_ACCESS_TOP-->", earlyAccess)
-        .replace("<!--EARLY_ACCESS_SECTION-->", earlyAccess && `<div class="mt-5 flex flex-col sm:flex-row">${earlyAccess}</div>`),
+        .replace("<!--EARLY_ACCESS_SECTION-->", earlyAccess && `<div class="mt-5 flex flex-col justify-center sm:flex-row">${earlyAccess}</div>`),
   };
 }
 
