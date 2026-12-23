@@ -52,7 +52,7 @@ if (existsSync(input("hero-photo.jpg"))) await make("hero-photo.jpg", "hero-phot
 
 // Social preview, 1200x630: the headline above the top of the hero picture.
 // JPEG, because not every link previewer reads WebP.
-const HEADLINE = "Your whole workshop in view.\nNow with all four U1 heads.";
+const HEADLINE = "All my spools. All my printers.\nOne app.";
 const social = existsSync(input("hero-photo.jpg")) ? "hero-photo.jpg" : "u1-printer-page-1440.png";
 const headline = await sharp({
   text: {
